@@ -12,10 +12,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
       - name: Build and verify setup and portable ZIP
@@ -27,6 +27,16 @@ jobs:
             $env:TAG = 'v' + (([xml](Get-Content VMP/VMP.csproj -Raw)).Project.PropertyGroup.Version | Where-Object { $_ })
           }
           ./tools/release.ps1 -Tag $env:TAG
+      - name: Check release metadata without changing any assets
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $info = gh api "repos/{owner}/{repo}/releases/tags/v0.10.0" | ConvertFrom-Json
+          if ($LASTEXITCODE) { throw 'Cannot read release' }
+          $zip = $info.assets | Where-Object name -eq 'VMP-win-x64.zip'
+          if ($zip.state -ne 'uploaded' -or $zip.digest -ne ('sha256:' + (Get-FileHash publish/ffmpeg-source.zip).Hash)) { throw 'Release verification failed' }
       - name: Attach missing files to the published release
         if: github.event_name == 'release'
         shell: pwsh
