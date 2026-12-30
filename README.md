@@ -1,5 +1,7 @@
 # Versatile Media Player (VMP)
 
+[![Download VMP for Windows x64](https://img.shields.io/badge/Download_for_Windows_x64-VMP--Setup.exe-FFD64A?style=for-the-badge&labelColor=151923)](https://github.com/manumalik23/versatile-media-player/releases/latest/download/VMP-Setup.exe)
+
 ![A film reel made from a lemon slice, with VMP stickers and a strip of film](docs/lemon-reel.jpg)
 
 A modern media player for Windows, built with C#, WPF and .NET 10 on top of the LibVLC 3 engine.
@@ -43,13 +45,13 @@ See [ROADMAP.md](ROADMAP.md) for what is finished and what is planned, and
 
 ## Download
 
-Windows, 64-bit only (tested on Windows 11). Download a build from the Releases page, unzip it and double-click `Install VMP.cmd`. It needs no admin rights. It adds VMP to the Start menu, "Open with" and Windows' Default apps, and you can remove it from Installed apps. Your library data is kept when you uninstall.
+[Download VMP-Setup.exe](https://github.com/manumalik23/versatile-media-player/releases/latest/download/VMP-Setup.exe) for 64-bit Windows (tested on Windows 11). Open the file and click **Install**. No ZIP extraction or administrator account is needed. The .NET runtime is included.
 
-| Package | Zip size | Needs |
-|---|---|---|
-| `VMP-win-x64` | about 99 MB | Nothing, .NET is included |
+Setup adds VMP to Start, Open with and Default apps. You can add a desktop shortcut during setup. To choose VMP as your default player, go to **Settings > Apps > Default apps > VMP**. Removing VMP through Installed apps keeps your media library.
 
-To use it without installing, run `VMP.exe` from the unzipped folder and keep all the files together. Windows may warn you the first time, because VMP isn't signed. To make VMP your default player, go to Settings > Apps > Default apps > VMP.
+**Portable version** — [VMP-win-x64.zip](https://github.com/manumalik23/versatile-media-player/releases/latest/download/VMP-win-x64.zip). Extract the entire folder and run `VMP.exe`. Keep the files together.
+
+VMP is unsigned, so Windows may show a warning. You can check the SHA-256 hash against the [release notes](https://github.com/manumalik23/versatile-media-player/releases/latest).
 
 ## Build from source
 
