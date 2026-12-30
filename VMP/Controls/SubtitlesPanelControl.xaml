@@ -1,0 +1,124 @@
+<UserControl x:Class="VMP.Controls.SubtitlesPanelControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Subtitles (reference: subtitle sidebar): track, delay, sync timeline, appearance. -->
+    <ScrollViewer x:Name="SubtitlePanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="2,0,6,0">
+            <!-- Opened from the subtitle button's menu: it has no tab of its own. -->
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Subtitle settings" Foreground="{DynamicResource TextPrimary}"
+                           FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Content="Done" Style="{DynamicResource PanelButton}"
+                        ToolTip="Back to the queue" Click="DoneButton_Click"/>
+            </Grid>
+            <TextBlock Text="TRACK" Style="{DynamicResource PanelSectionTitle}" Margin="0,0,0,6"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="SubtitleTrackLabel" Text="Off" Foreground="{DynamicResource TextSecondary}"
+                           FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <Button Grid.Column="1" Content="Choose…" Style="{DynamicResource PanelButton}" Margin="8,0,0,0"
+                        ToolTip="Choose a subtitle track or load a file" Click="TrackButton_Click"/>
+            </Grid>
+
+            <TextBlock Text="DELAY" Style="{DynamicResource PanelSectionTitle}"/>
+            <TextBlock x:Name="SubtitleDelayLabel" Text="0.00 s" Foreground="{DynamicResource TextPrimary}"
+                       FontSize="18" FontWeight="SemiBold"/>
+            <Slider x:Name="SubtitleDelaySlider"
+                    Style="{DynamicResource VolumeSliderStyle}"
+                    Minimum="-30000" Maximum="30000" Value="0"
+                    SmallChange="50" LargeChange="500"
+                    TickFrequency="50" IsSnapToTickEnabled="True"
+                    Focusable="False" Margin="0,4,0,4"
+                    ToolTip="Subtitle delay"
+                    ValueChanged="DelaySlider_ValueChanged"/>
+            <StackPanel Orientation="Horizontal">
+                <Button Content="−0.1 s" Style="{DynamicResource PanelButton}" ToolTip="Show subtitles earlier (G)" Click="EarlierButton_Click"/>
+                <Button Content="+0.1 s" Style="{DynamicResource PanelButton}" ToolTip="Show subtitles later (H)" Click="LaterButton_Click"/>
+                <Button Content="Reset" Style="{DynamicResource PanelButton}" ToolTip="No delay" Click="DelayResetButton_Click"/>
+            </StackPanel>
+
+            <!-- Per-show preset: delay and hand-picked tracks carry over to every episode. -->
+            <TextBlock Text="THIS SHOW" Style="{DynamicResource PanelSectionTitle}"/>
+            <CheckBox x:Name="ShowPresetCheck" Margin="0,2,0,0" IsEnabled="False"
+                      Checked="ShowPresetCheck_Toggled" Unchecked="ShowPresetCheck_Toggled">
+                <TextBlock x:Name="ShowPresetLabel" Text="Remember for this show" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextSecondary}" FontSize="12"/>
+            </CheckBox>
+            <TextBlock x:Name="ShowPresetHint" Style="{DynamicResource PanelHint}"
+                       Text="Keeps this delay, and any audio or subtitle track you pick, for every episode in the show's folder."/>
+            <TextBlock Style="{DynamicResource PanelHint}"
+                       Text="Subtitles appear before the voice? Add delay (+). After it? Take some away (−). G and H nudge by 0.05 s."/>
+
+            <TextBlock Text="SYNC TIMELINE" Style="{DynamicResource PanelSectionTitle}"/>
+            <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Divider}" BorderThickness="1"
+                    CornerRadius="6" Height="70" ClipToBounds="True">
+                <Canvas x:Name="SubtitleTimelineCanvas"
+                        Background="Transparent"
+                        Cursor="SizeWE"
+                        ToolTip="Drag the subtitle lines left or right to line them up with the voice"
+                        MouseLeftButtonDown="Timeline_MouseLeftButtonDown"
+                        MouseMove="Timeline_MouseMove"
+                        MouseLeftButtonUp="Timeline_MouseLeftButtonUp"
+                        LostMouseCapture="Timeline_LostMouseCapture"/>
+            </Border>
+            <TextBlock x:Name="SubtitleTimelineHint" Style="{DynamicResource PanelHint}"
+                       Text="Open a video with a subtitle file to see its lines here."/>
+
+            <TextBlock Text="APPEARANCE" Style="{DynamicResource PanelSectionTitle}"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="44"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="2" Text="Colour" Foreground="{DynamicResource TextLabel}" FontSize="12" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                <ComboBox x:Name="SubtitleColorBox" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0"
+                          AutomationProperties.Name="Subtitle colour"
+                          SelectionChanged="AppearanceBox_SelectionChanged"/>
+                <TextBlock Grid.Row="3" Text="Background" Foreground="{DynamicResource TextLabel}" FontSize="12" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                <ComboBox x:Name="SubtitleBackgroundBox" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0"
+                          AutomationProperties.Name="Subtitle background"
+                          SelectionChanged="AppearanceBox_SelectionChanged"/>
+                <TextBlock Text="Text size" Foreground="{DynamicResource TextLabel}" FontSize="12" VerticalAlignment="Center"/>
+                <Slider x:Name="SubtitleSizeSlider" Grid.Column="1" Style="{DynamicResource VolumeSliderStyle}"
+                        Minimum="50" Maximum="300" TickFrequency="10" IsSnapToTickEnabled="True"
+                        Focusable="False" ValueChanged="AppearanceSlider_ValueChanged"/>
+                <TextBlock x:Name="SubtitleSizeLabel" Grid.Column="2" Text="100%" Foreground="{DynamicResource TextSecondary}"
+                           FontSize="12" TextAlignment="Right" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="1" Text="Raise by" Foreground="{DynamicResource TextLabel}" FontSize="12" VerticalAlignment="Center"/>
+                <Slider x:Name="SubtitleMarginSlider" Grid.Row="1" Grid.Column="1" Style="{DynamicResource VolumeSliderStyle}"
+                        Minimum="0" Maximum="300" TickFrequency="10" IsSnapToTickEnabled="True"
+                        Focusable="False" ValueChanged="AppearanceSlider_ValueChanged"/>
+                <TextBlock x:Name="SubtitleMarginLabel" Grid.Row="1" Grid.Column="2" Text="0 px" Foreground="{DynamicResource TextSecondary}"
+                           FontSize="12" TextAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button x:Name="ApplySubtitleAppearanceButton" Content="Apply"
+                        Style="{DynamicResource PanelButton}"
+                        Background="{DynamicResource Accent}" BorderBrush="{DynamicResource Accent}" Foreground="{DynamicResource OnAccent}" FontWeight="SemiBold"
+                        IsEnabled="False"
+                        ToolTip="Apply the new subtitle look"
+                        Click="ApplyAppearanceButton_Click"/>
+                <Button Content="Defaults" Style="{DynamicResource PanelButton}"
+                        ToolTip="Normal size, white text, no background, at the bottom"
+                        Click="DefaultsButton_Click"/>
+            </StackPanel>
+            <TextBlock Style="{DynamicResource PanelHint}"
+                       Text="Applying reopens the video at the same spot (about a second)."/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

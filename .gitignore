@@ -1,0 +1,28 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Visual Studio
+.vs/
+*.user
+
+# Generated test data and results
+tools/detection/detectset/
+tools/detection/detect-results.json
+
+# Binaries: ffmpeg.exe ships in the release packages, not in the repository
+VMP/third_party/ffmpeg/ffmpeg.exe
+
+
+# Local security notes, code graph cache, and UI audit backups
+security-check.md
+FIXES-*.md
+graphify-out/
+audit/backup-*/
+HANDOVER.md
+
+# Design work kept on the PC: large, and screenshots show a private video library
+mockups/
+VLC layout map/
+audit/*.png

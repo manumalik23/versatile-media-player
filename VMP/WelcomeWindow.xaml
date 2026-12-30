@@ -1,0 +1,185 @@
+﻿<Window x:Class="VMP.WelcomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Welcome to VMP"
+        Width="640"
+        Height="560"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="{DynamicResource Surface}"
+        Foreground="{DynamicResource TextPrimary}"
+        FontFamily="Segoe UI"
+        FontSize="13"
+        UseLayoutRounding="True">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="DialogStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- A big selectable card (theme choice). -->
+            <Style x:Key="ChoiceCard" TargetType="{x:Type RadioButton}">
+                <Setter Property="GroupName" Value="Theme"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Margin" Value="0,0,12,0"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type RadioButton}">
+                            <Border x:Name="Card" Width="160" Padding="14,12" CornerRadius="10"
+                                    Background="{DynamicResource Control}" BorderBrush="{DynamicResource Divider}" BorderThickness="2">
+                                <ContentPresenter/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                    <Setter TargetName="Card" Property="Background" Value="{DynamicResource AccentSoft}"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Opacity" Value="0.72"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="StepTitle" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="22"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Style>
+
+            <Style x:Key="StepLead" TargetType="{x:Type TextBlock}">
+                <Setter Property="Foreground" Value="{DynamicResource TextMuted}"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="Margin" Value="0,6,0,18"/>
+            </Style>
+
+            <Style x:Key="KeyCap" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="{DynamicResource ControlHover}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Divider}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="5"/>
+                <Setter Property="Padding" Value="8,3"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <DockPanel Margin="32,26,32,22">
+        <!-- Progress dots and the buttons. -->
+        <Grid DockPanel.Dock="Bottom" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="SkipButton" Content="Skip" Style="{StaticResource DialogButton}" Margin="0"
+                    ToolTip="Keep the defaults; this tour is in Settings › Interface if you want it later"
+                    Click="SkipButton_Click"/>
+            <StackPanel x:Name="StepDots" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center"
+                        VerticalAlignment="Center"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button x:Name="BackButton" Content="Back" Style="{StaticResource DialogButton}" Click="BackButton_Click"/>
+                <Button x:Name="NextButton" Content="Next" Style="{StaticResource DialogButton}" IsDefault="True"
+                        Background="{DynamicResource Accent}" BorderBrush="{DynamicResource Accent}"
+                        Foreground="{DynamicResource OnAccent}" FontWeight="SemiBold" Click="NextButton_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid>
+            <!-- 1. LOOK -->
+            <StackPanel x:Name="LookStep">
+                <StackPanel Orientation="Horizontal">
+                    <Viewbox Width="34" Height="34" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Canvas Width="100" Height="100">
+                            <!-- Strip logo: two watched cells, the current one lit. -->
+                            <Rectangle Canvas.Left="6" Canvas.Top="22" Width="26" Height="56" RadiusX="4" RadiusY="4" Fill="{DynamicResource LogoCell}"/>
+                            <Rectangle Canvas.Left="37" Canvas.Top="22" Width="26" Height="56" RadiusX="4" RadiusY="4" Fill="{DynamicResource LogoCell}"/>
+                            <Rectangle Canvas.Left="68" Canvas.Top="22" Width="26" Height="56" RadiusX="4" RadiusY="4" Fill="{DynamicResource LogoLit}"/>
+                        </Canvas>
+                    </Viewbox>
+                    <TextBlock Text="Welcome to VMP" Style="{StaticResource StepTitle}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Style="{StaticResource StepLead}"
+                           Text="Four quick choices and you are ready. Everything here can be changed later in Settings."/>
+                <TextBlock Text="LOOK" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+                <StackPanel x:Name="ThemeCards" Orientation="Horizontal"/>
+                <TextBlock Text="ACCENT COLOUR" Style="{StaticResource SectionTitle}" Margin="0,22,0,10"/>
+                <StackPanel x:Name="AccentPanel" Orientation="Horizontal"/>
+                <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0"
+                           Text="The accent marks what is selected. The VMP logo and the Play button always stay yellow."/>
+            </StackPanel>
+
+            <!-- 2. LANGUAGES -->
+            <StackPanel x:Name="LanguagesStep" Visibility="Collapsed">
+                <TextBlock Text="Your languages" Style="{StaticResource StepTitle}"/>
+                <TextBlock Style="{StaticResource StepLead}"
+                           Text="VMP picks these tracks by itself in every video that has them."/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="170"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Audio" Style="{StaticResource FieldLabel}"/>
+                    <ComboBox x:Name="AudioLanguageBox" Grid.Column="1" AutomationProperties.Name="Audio language"/>
+                    <TextBlock Grid.Row="1" Text="Subtitles" Style="{StaticResource FieldLabel}" Margin="0,10,0,0"/>
+                    <ComboBox x:Name="SubtitleLanguageBox" Grid.Row="1" Grid.Column="1" Margin="0,10,0,0"
+                              AutomationProperties.Name="Subtitle language"/>
+                </Grid>
+                <CheckBox x:Name="ShowSubtitlesCheck" Content="Turn subtitles on when they exist in my language" Margin="0,16,0,0"/>
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Leave it off if you only want subtitles for foreign films; you can switch them on with V at any time."/>
+            </StackPanel>
+
+            <!-- 3. LIBRARY -->
+            <StackPanel x:Name="LibraryStep" Visibility="Collapsed">
+                <TextBlock Text="Where are your videos and music?" Style="{StaticResource StepTitle}"/>
+                <TextBlock Style="{StaticResource StepLead}"
+                           Text="Folders you add appear on Home, Videos and Music, with thumbnails and where you left off. Nothing is moved or copied."/>
+                <Grid Height="130">
+                    <ListBox x:Name="FolderList" Background="{DynamicResource Control}" BorderBrush="{DynamicResource Divider}"
+                             Foreground="{DynamicResource TextSecondary}" Padding="4"
+                             AutomationProperties.Name="Library folders"/>
+                    <TextBlock x:Name="NoFoldersHint" Text="No folders yet. You can also skip this and open files directly."
+                               Foreground="{DynamicResource TextMuted}" Margin="12,10" IsHitTestVisible="False"/>
+                </Grid>
+                <WrapPanel Margin="0,10,0,0">
+                    <Button x:Name="AddVideosFolderButton" Content="+ Videos folder" Style="{StaticResource DialogButton}"
+                            Margin="0,0,8,8" Click="AddKnownFolderButton_Click" Tag="MyVideos"/>
+                    <Button x:Name="AddMusicFolderButton" Content="+ Music folder" Style="{StaticResource DialogButton}"
+                            Margin="0,0,8,8" Click="AddKnownFolderButton_Click" Tag="MyMusic"/>
+                    <Button Content="Choose a folder…" Style="{StaticResource DialogButton}" Margin="0,0,8,8"
+                            Click="ChooseFolderButton_Click"/>
+                    <Button Content="Remove" Style="{StaticResource DialogButton}" Margin="0,0,8,8"
+                            Click="RemoveFolderButton_Click"/>
+                </WrapPanel>
+            </StackPanel>
+
+            <!-- 4. KEYS -->
+            <StackPanel x:Name="KeysStep" Visibility="Collapsed">
+                <TextBlock Text="The keys worth knowing" Style="{StaticResource StepTitle}"/>
+                <TextBlock Style="{StaticResource StepLead}"
+                           Text="The same keys as classic VLC. Each one shows a small message on the video when you press it."/>
+                <Grid x:Name="KeyGrid">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                </Grid>
+                <TextBlock Margin="0,16,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextMuted}">
+                    Press <Run Text="F1" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/> at any time for every shortcut, with search.
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

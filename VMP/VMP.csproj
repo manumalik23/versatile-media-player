@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>vmp.ico</ApplicationIcon>
+    <Product>Versatile Media Player (VMP)</Product>
+    <Version>0.10.0</Version>
+    <AssemblyTitle>Versatile Media Player (VMP)</AssemblyTitle>
+    <AssemblyName>VMP</AssemblyName>
+    <Description>Versatile Media Player (VMP): a free media player for Windows</Description>
+
+    <!-- Release package: 64-bit Windows only (dotnet publish -c Release -r win-x64, see
+         tools\publish.ps1). Only the x64 LibVLC engine is copied, x86 and ARM64 are not. -->
+    <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
+    <VlcWindowsArm64Enabled>false</VlcWindowsArm64Enabled>
+    <!-- The interface is English; WPF's own messages in 13 other languages are not needed. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LibVLCSharp.WPF" Version="3.10.2" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.24" />
+  </ItemGroup>
+
+  <!-- LibVLC plugins VMP never uses: streaming out and converting (access_output,
+       stream_out, mux, the x264 and Intel QSV encoders), visualisers, video walls, cinema
+       packages (DCP), the RIST broadcast protocol, and developer .lib files. Every decoder,
+       network input, subtitle and disc module stays. -->
+  <ItemGroup>
+    <VlcWindowsX64ExcludeFiles Include="plugins\access_output\%2A;plugins\stream_out\%2A;plugins\mux\%2A" />
+    <VlcWindowsX64ExcludeFiles Include="plugins\visualization\%2A;plugins\video_splitter\%2A" />
+    <VlcWindowsX64ExcludeFiles Include="plugins\codec\libx26410b_plugin.dll;plugins\codec\libx264_plugin.dll;plugins\codec\libqsv_plugin.dll" />
+    <VlcWindowsX64ExcludeFiles Include="plugins\access\libdcp_plugin.dll;plugins\access\librist_plugin.dll" />
+    <VlcWindowsX64ExcludeFiles Include="%2A.lib" />
+  </ItemGroup>
+
+  <!-- Banner picture on the About page. -->
+  <ItemGroup>
+    <Resource Include="about-clapper.jpg" />
+  </ItemGroup>
+
+  <!-- FFmpeg (seek previews, library thumbnails, album art, intro and credits detection),
+       copied beside VMP.exe. Without it those features switch off; playback is unaffected. -->
+  <ItemGroup>
+    <None Include="third_party\ffmpeg\ffmpeg.exe" Link="ffmpeg.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('third_party\ffmpeg\ffmpeg.exe')" />
+    <None Include="third_party\tessdata\kor.traineddata" Link="tessdata\kor.traineddata" CopyToOutputDirectory="PreserveNewest" Condition="Exists('third_party\tessdata\kor.traineddata')" />
+  </ItemGroup>
+
+</Project>

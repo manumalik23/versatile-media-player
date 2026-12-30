@@ -1,0 +1,65 @@
+<Window x:Class="VMP.ThemedMessageBox"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VMP"
+        MinWidth="380"
+        MaxWidth="520"
+        SizeToContent="WidthAndHeight"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="{DynamicResource Surface}"
+        Foreground="{DynamicResource TextPrimary}"
+        FontFamily="Segoe UI"
+        FontSize="13"
+        UseLayoutRounding="True">
+
+    <Window.Resources>
+        <ResourceDictionary Source="DialogStyles.xaml"/>
+    </Window.Resources>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom"
+                Background="{DynamicResource PanelBackground}"
+                BorderBrush="{DynamicResource Divider}"
+                BorderThickness="0,1,0,0"
+                Padding="20,14">
+            <StackPanel x:Name="ButtonPanel" Orientation="Horizontal" HorizontalAlignment="Right"/>
+        </Border>
+
+        <Grid Margin="24,22,24,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="IconBadge"
+                    Width="36" Height="36" CornerRadius="18"
+                    Margin="0,2,16,0" VerticalAlignment="Top"
+                    Background="{DynamicResource AccentSoft}"
+                    BorderBrush="{DynamicResource Divider}"
+                    BorderThickness="1"
+                    Visibility="Collapsed">
+                <TextBlock x:Name="IconGlyph"
+                           FontFamily="Segoe MDL2 Assets"
+                           FontSize="16"
+                           Foreground="{DynamicResource AccentText}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Border>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="TitleText"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimary}"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,8"/>
+                <TextBlock x:Name="MessageText"
+                           FontSize="13"
+                           LineHeight="20"
+                           Foreground="{DynamicResource TextSecondary}"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

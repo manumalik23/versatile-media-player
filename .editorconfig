@@ -1,0 +1,12 @@
+# Light settings only. The repository has mixed line endings and BOMs, so end_of_line and
+# charset are not set here on purpose (setting them would make editors rewrite whole files).
+root = true
+
+[*]
+indent_style = space
+
+[*.{cs,xaml}]
+indent_size = 4
+
+[*.{csproj,slnx,props,targets,json,yml,yaml}]
+indent_size = 2

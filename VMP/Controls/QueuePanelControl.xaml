@@ -1,0 +1,245 @@
+<UserControl x:Class="VMP.Controls.QueuePanelControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:VMP">
+
+    <ListBox x:Name="QueueList"
+             Background="Transparent"
+             BorderThickness="0"
+             Foreground="{DynamicResource TextPrimary}"
+             SelectionChanged="QueueList_SelectionChanged"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+        <ListBox.ItemContainerStyle>
+            <Style TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Margin" Value="0,0,0,4"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <EventSetter Event="PreviewMouseLeftButtonDown" Handler="QueueItem_PreviewMouseLeftButtonDown"/>
+            </Style>
+        </ListBox.ItemContainerStyle>
+
+        <ListBox.ItemTemplate>
+            <DataTemplate>
+                <Border CornerRadius="6"
+                        Padding="8,6"
+                        BorderThickness="1">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderBrush" Value="Transparent"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource AccentSoft}"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="64"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Height="38"
+                                CornerRadius="4"
+                                ClipToBounds="True"
+                                Background="{DynamicResource Control}">
+                            <Grid>
+                                <!-- Watched progress along the tile's bottom edge. -->
+                                <Border Height="3"
+                                        VerticalAlignment="Bottom"
+                                        HorizontalAlignment="Stretch"
+                                        Background="{DynamicResource Accent}"
+                                        RenderTransformOrigin="0,0.5">
+                                    <Border.RenderTransform>
+                                        <ScaleTransform ScaleX="{Binding Progress}"/>
+                                    </Border.RenderTransform>
+                                </Border>
+                                <local:VectorIcon IconSize="22"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center">
+                                    <local:VectorIcon.Style>
+                                        <Style TargetType="local:VectorIcon">
+                                            <Setter Property="Glyph" Value="▶"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource TextMuted}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                                    <Setter Property="Glyph" Value="Ⅱ"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+                                                </DataTrigger>
+                                                <!-- Same symbol as the main button: what a click will do. -->
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding IsPlaying}" Value="True"/>
+                                                        <Condition Binding="{Binding IsPaused}" Value="True"/>
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Glyph" Value="▶"/>
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </local:VectorIcon.Style>
+                                </local:VectorIcon>
+                            </Grid>
+                        </Border>
+
+                        <StackPanel Grid.Column="1"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Center">
+                            <!-- Clean title on screen; assistive tools and the tests read the real file name. -->
+                            <TextBlock Text="{Binding DisplayName}"
+                                       FontWeight="SemiBold"
+                                       FontSize="12"
+                                       TextTrimming="CharacterEllipsis"
+                                       AutomationProperties.Name="{Binding Name}"
+                                       ToolTip="{Binding Name}"/>
+
+                            <!-- Optional channel/uploader subtitle for resolved website videos. -->
+                            <TextBlock Text="{Binding Channel}"
+                                       Foreground="{DynamicResource TextMuted}"
+                                       FontSize="12"
+                                       TextTrimming="CharacterEllipsis"
+                                       Margin="0,2,0,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Channel}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Channel}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <!-- "12:34 left" / "Watched"; the playing item shows NOW PLAYING instead. -->
+                            <TextBlock Text="{Binding ProgressLabel}"
+                                       Foreground="{DynamicResource TextMuted}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Margin="0,4,0,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ProgressLabel}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <TextBlock Text="NOW PLAYING"
+                                       Foreground="{DynamicResource AccentText}"
+                                       FontSize="12"
+                                       FontWeight="Bold"
+                                       Margin="0,4,0,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <!-- The playing row with details open drops it: the details list the length, and
+                             NOW PLAYING keeps its room in a narrow panel. -->
+                        <TextBlock Grid.Column="2" Text="{Binding LengthLabel}" FontSize="12"
+                                   Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" Margin="8,0,0,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding IsPlaying}" Value="True"/>
+                                                <Condition Binding="{Binding DetailsOpen}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <!-- i: details for this row (length, file, date added, folder). -->
+                        <ToggleButton Grid.Column="3" Width="22" Height="22" Margin="8,0,0,0" VerticalAlignment="Center"
+                                      Tag="{Binding}" IsChecked="{Binding DetailsOpen, Mode=TwoWay}"
+                                      ToolTip="Details" AutomationProperties.Name="Details" Cursor="Hand"
+                                      FocusVisualStyle="{StaticResource KeyboardFocusRing}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                    <Border x:Name="Ring" CornerRadius="11" BorderThickness="1"
+                                            BorderBrush="{DynamicResource TextFaint}" Background="Transparent">
+                                        <TextBlock x:Name="Letter" Text="i" FontStyle="Italic" FontSize="12" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextMuted}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="Ring" Property="Background" Value="{DynamicResource Brand}"/>
+                                            <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource Brand}"/>
+                                            <Setter TargetName="Letter" Property="Foreground" Value="{DynamicResource OnBrand}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource TextPrimary}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+
+                        <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Margin="10,8,0,2"
+                                   FontSize="12" Foreground="{DynamicResource TextSecondary}"
+                                   TextWrapping="Wrap" LineHeight="19" ToolTip="{Binding Path}">
+                            <Run Text="{Binding Details, Mode=OneWay}"/><Run Text="{Binding LiveDetails, Mode=OneWay}"/>
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding DetailsOpen}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <Button Grid.Column="4"
+                                Content="×"
+                                Tag="{Binding}"
+                                Click="RemoveQueueItemButton_Click"
+                                ToolTip="Remove from queue"
+                                VerticalAlignment="Center"
+                                Padding="5,1"
+                                Margin="4,0,0,0"
+                                FontSize="15"
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                Foreground="{DynamicResource TextMuted}"
+                                FocusVisualStyle="{StaticResource KeyboardFocusRing}"/>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </ListBox.ItemTemplate>
+    </ListBox>
+</UserControl>

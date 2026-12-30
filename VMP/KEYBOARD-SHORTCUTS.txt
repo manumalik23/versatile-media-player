@@ -1,0 +1,119 @@
+# VMP — Keyboard Shortcuts
+
+This file documents the keyboard shortcuts currently implemented in VMP.
+
+## Playback and navigation
+
+| Shortcut | Action |
+|---|---|
+| `Space` | Play or pause |
+| `S` | Stop playback |
+| `N` | Play the next item in the queue |
+| `P` | Play the previous item in the queue |
+| `Ctrl+O` | Open media files |
+| `Ctrl+B` | Add a bookmark at the current position (side panel → Bookmarks) |
+| `E` | Next frame (pauses first) |
+| `L` | Loop: off → whole queue → this item |
+| `R` | Shuffle on / off |
+| `T` | Show the time and time left |
+| `Ctrl+T` | Jump to a time (opens the time box) |
+| `Ctrl+N` | Open a network stream (Network page) |
+| `Ctrl+I` | Media information |
+| `Ctrl+Q` | Quit |
+
+## Seeking
+
+| Shortcut | Action |
+|---|---|
+| `Right Arrow` | Seek forward by the skip step (10 s by default; Settings → Playback) |
+| `Left Arrow` | Seek backward by the skip step |
+| `Shift+Right Arrow` | Seek forward 5 seconds |
+| `Shift+Left Arrow` | Seek backward 5 seconds |
+| `Alt+Right Arrow` | Seek forward 20 seconds |
+| `Alt+Left Arrow` | Seek backward 20 seconds |
+| `Ctrl+Right Arrow` | Seek forward 60 seconds |
+| `Ctrl+Left Arrow` | Seek backward 60 seconds |
+| `Ctrl+Alt+Right Arrow` | Seek forward 5 minutes |
+| `Ctrl+Alt+Left Arrow` | Seek backward 5 minutes |
+
+## Volume
+
+| Shortcut | Action |
+|---|---|
+| `Up Arrow` | Increase volume by 5 points |
+| `Down Arrow` | Decrease volume by 5 points |
+| `Ctrl+Up Arrow` | Increase volume by 5 points |
+| `Ctrl+Down Arrow` | Decrease volume by 5 points |
+| `M` | Toggle mute |
+
+Volume is clamped to the range 0–150%.
+
+## Display
+
+| Shortcut | Action |
+|---|---|
+| `F` | Toggle fullscreen |
+| `Esc` | Exit fullscreen or the mini player; otherwise show a hidden interface |
+| `Ctrl+\` | Hide or show the interface (only the video stays on screen) |
+| `Ctrl+L` | Show or hide the side panel |
+| `Ctrl+K` | Search library or home |
+| `Ctrl+P` | Settings |
+| `F1` | Open the searchable list of keyboard shortcuts |
+
+## Video
+
+| Shortcut | Action |
+|---|---|
+| `A` | Cycle aspect ratio (Default, 16:9, 4:3, 1:1, 16:10, 2.21:1, 2.35:1, 2.39:1, 5:4) |
+| `C` | Cycle crop (Default, 16:10, 16:9, 4:3, 1.85:1, 2.21:1, 2.35:1, 2.39:1, 5:3, 5:4, 1:1) |
+| `Z` | Cycle zoom (fit, 1:4, 1:2, original, double) |
+| `D` | Deinterlace on / off |
+| `Shift+S` | Snapshot, saved to Pictures\VMP |
+
+Aspect, crop, zoom and deinterlace reset when the next video starts.
+
+## Audio
+
+| Shortcut | Action |
+|---|---|
+| `B` | Next audio track |
+| `J` | Audio 0.05 s earlier |
+| `K` | Audio 0.05 s later |
+
+When a shortcut is used, a small on-screen message shows the action and the key that was pressed.
+The in-app list lives in `ShortcutCatalog` (ShortcutsWindow.xaml.cs); keep it in step with this file.
+
+Right-click the video for a menu with playback, audio, subtitle and speed options; each entry shows its shortcut.
+
+## Subtitles
+
+| Shortcut | Action |
+|---|---|
+| `V` | Next subtitle track, then off |
+| `G` | Show subtitles 0.05 s earlier |
+| `H` | Show subtitles 0.05 s later |
+
+The side panel's Subtitles tab has the same delay as a slider, plus a sync timeline for subtitle files.
+
+## Playback speed
+
+| Shortcut | Action |
+|---|---|
+| `+` or `]` | Cycle playback speed forward |
+| `-` or `[` | Cycle playback speed backward |
+| `0` | Reset playback speed to 1× |
+
+The available playback speeds are defined by the current application implementation.
+
+## Mouse
+
+| Action | What it does |
+|---|---|
+| Click the video | Play or pause |
+| Double-click the video | Fullscreen on or off |
+
+## Notes for contributors
+
+- This reference describes shortcuts implemented in `MainWindow.xaml.cs`; it is not a promise that every shortcut works while focus is inside every possible control.
+- When changing keyboard handling, test the shortcuts in both windowed and fullscreen modes.
+- Keep this file synchronized with the actual keyboard handler whenever shortcuts are added, removed, or changed.

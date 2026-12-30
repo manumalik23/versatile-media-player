@@ -1,0 +1,42 @@
+VMP includes the following third-party software. The full licence texts are in the
+licenses folder. VMP itself is licensed under the GNU GPL version 3 (see LICENSE).
+
+LibVLC 3.0.24 (VideoLAN) — the playback engine (libvlc.dll, libvlccore.dll, libvlc\plugins)
+  License: GNU Lesser General Public License, version 2.1 or later; some plugins are under the
+           GNU General Public License, version 2 or later.
+           See licenses\LGPL-2.1.txt and licenses\GPL-2.0.txt.
+  Source:  https://code.videolan.org/videolan/vlc
+
+LibVLCSharp 3.10.2 (VideoLAN) — the .NET bridge to LibVLC
+  License: GNU Lesser General Public License, version 2.1 or later. See licenses\LGPL-2.1.txt.
+  Source:  https://code.videolan.org/videolan/LibVLCSharp
+
+FFmpeg 9.0.2 — ffmpeg.exe, a separate program used for seek-bar previews, thumbnails,
+album art and intro / credits detection. A minimal build made for VMP (only the formats
+and features it uses); the exact configuration is in tools\ffmpeg\build-minimal-ffmpeg.sh.
+  License: GNU Lesser General Public License, version 2.1 or later (no GPL parts enabled).
+           See licenses\LGPL-2.1.txt.
+  Source:  https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+  Includes dav1d 1.5.4 (BSD 2-clause, https://code.videolan.org/videolan/dav1d; see
+  licenses\dav1d-BSD-2-Clause.txt and licenses\dav1d-PATENTS.txt) and
+  zlib 1.3.2 (zlib license, https://zlib.net; see licenses\zlib.txt).
+
+.NET and WPF (Microsoft and .NET Foundation) — the runtime included in the self-contained package
+  License: MIT. See licenses\dotnet-MIT.txt.
+  Source:  https://github.com/dotnet/runtime and https://github.com/dotnet/wpf
+
+VMP runs ffmpeg.exe as a separate process; deleting ffmpeg.exe switches those features
+off without affecting playback.
+
+Tesseract Korean language data — tessdata\kor.traineddata, from
+https://github.com/tesseract-ocr/tessdata_fast. Licensed under the Apache License 2.0
+(licenses\Tesseract-Apache-2.0.txt). Used only if Tesseract OCR is installed on the PC.
+
+Design credit: the interface follows the "VLC Redesign" concept by Juxtopposed
+(https://www.figma.com/community/file/1691465999134370980, https://youtu.be/ERFeOgqk324).
+The concept is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+This app adapts it: the layout, icons, colours and logo have been changed. Juxtopposed does not
+endorse this project.
+
+VLC and the VLC cone are trademarks of VideoLAN. VMP is an independent project and is not
+affiliated with or endorsed by VideoLAN.

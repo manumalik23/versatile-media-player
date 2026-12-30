@@ -1,0 +1,21 @@
+VMP — local intro / end-credit detection
+
+The detector runs locally and does not upload video or frames anywhere.
+
+Release packages already include ffmpeg.exe, so nothing needs installing. When you build from
+source, put ffmpeg.exe in VMP\third_party\ffmpeg (see README.md).
+
+Optional:
+- Tesseract OCR (tesseract.exe), for credits shown over moving pictures. Install it, add its
+  folder to your Windows PATH, or place tesseract.exe beside VMP.exe.
+
+Open a video to trigger analysis. VMP samples frames in a background task and
+continues normal playback. Results are saved in %LOCALAPPDATA%\VLCNext\markers.
+
+Important limitations:
+- Detection is heuristic and may miss credits over live-action footage, animated
+  credits, stylized text, or movies with unusual structures.
+- Without Tesseract, credits over moving pictures are not found.
+- Intros need at least one other episode in the same folder.
+- Detected sections are candidates, not guaranteed ground truth. Review them.
+- If no confident candidates are found, VMP leaves the timeline unmarked.
