@@ -27,6 +27,10 @@ Get-ScheduledTask -TaskName 'VMP analyse new videos' -ErrorAction SilentlyContin
     Unregister-ScheduledTask -Confirm:$false
 
 Remove-Item "$([Environment]::GetFolderPath('Programs'))\Versatile Media Player (VMP).lnk" -ErrorAction SilentlyContinue
+$shortcut = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'VMP.lnk'
+if ((Test-Path -LiteralPath $shortcut) -and (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut).TargetPath -eq "$dir\VMP.exe") {
+    Remove-Item -LiteralPath $shortcut
+}
 Set-Location $env:TEMP
 Remove-Item $dir -Recurse -Force
 'Versatile Media Player (VMP) is removed. Your library data is kept in %LOCALAPPDATA%\VLCNext.'
